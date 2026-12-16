@@ -2146,8 +2146,7 @@ body{overflow:hidden;position:fixed;inset:0;width:100%}
   }
 }
 
-
-/* ===== Kelancaran Geser & Stabilitas Video di HP (v34) ===== */
+/* ===== Kelancaran Geser, Polaroid & Stabilitas Video di HP (v34b) ===== */
 .video-box .pscroll,
 .strip {
   -webkit-overflow-scrolling: touch;
@@ -2179,6 +2178,14 @@ body{overflow:hidden;position:fixed;inset:0;width:100%}
   overflow: hidden !important;
 }
 
+.video-box .pslide.polaroid::before,
+.video-box .pslide.polaroid::after,
+.mob .video-box .pslide.polaroid::before,
+.mob .video-box .pslide.polaroid::after {
+  display: none !important;
+  content: none !important;
+}
+
 .video-box .pslide.polaroid img,
 .mob .video-box .pslide.polaroid img {
   display: block !important;
@@ -2188,6 +2195,10 @@ body{overflow:hidden;position:fixed;inset:0;width:100%}
   height: 100% !important;
   max-width: none !important;
   max-height: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
   opacity: 1 !important;
   visibility: visible !important;
   object-fit: cover !important;
