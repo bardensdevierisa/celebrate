@@ -2087,3 +2087,98 @@ body{overflow:hidden;position:fixed;inset:0;width:100%}
     object-position:50% 18% !important;
   }
 }
+
+/* ===== Polaroid Devi & Barden Full Border di Desktop & HP (v33) ===== */
+.video-box .pslide.polaroid,
+.mob .video-box .pslide.polaroid{
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  padding:0 !important;
+  margin:0 !important;
+  background:#070707 !important;
+  overflow:hidden !important;
+}
+
+.video-box .pslide.polaroid::before,
+.video-box .pslide.polaroid::after,
+.mob .video-box .pslide.polaroid::before,
+.mob .video-box .pslide.polaroid::after{
+  display:none !important;
+  content:none !important;
+}
+
+.video-box .pslide.polaroid img,
+.mob .video-box .pslide.polaroid img{
+  position:relative !important;
+  z-index:1 !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  max-height:none !important;
+  padding:0 !important;
+  margin:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  object-fit:cover !important;
+  object-position:50% 42% !important;
+}
+
+@media (max-width: 768px) and (orientation: portrait){
+  .video-box .pslide.polaroid{
+    display:block !important;
+    width:100% !important;
+    height:100% !important;
+    padding:0 !important;
+    margin:0 !important;
+    background:#070707 !important;
+  }
+  .video-box .pslide.polaroid img{
+    width:100% !important;
+    height:100% !important;
+    max-width:none !important;
+    max-height:none !important;
+    padding:0 !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+    object-fit:cover !important;
+    object-position:50% 42% !important;
+  }
+}
+
+
+/* ===== Kelancaran Geser & Stabilitas Video di HP (v34) ===== */
+.video-box .pscroll,
+.strip {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.mob .video-box .pscroll {
+  touch-action: pan-y;
+  scroll-snap-type: y proximity;
+}
+
+.mob .strip {
+  touch-action: pan-x;
+  scroll-snap-type: x proximity;
+}
+
+.video-box .pslide {
+  scroll-snap-stop: normal;
+  will-change: transform;
+}
+
+.mob .playbtn,
+.mob .next-btn {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(5, 5, 5, 0.88) !important;
+}
+
+.mob .video-box .pslide.is-active:not(.letter) img,
+.mob .video-box .pslide.pvid.is-active video,
+.mob .strip figure.vid.is-vid-active video {
+  animation: none !important;
+  will-change: auto;
+}
