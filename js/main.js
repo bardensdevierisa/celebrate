@@ -529,14 +529,23 @@
   function syncPlayBtn() { playBtn.classList.toggle('show', mainVideo.paused); }
   ['play', 'playing', 'pause', 'ended', 'loadeddata'].forEach(function (ev) { mainVideo.addEventListener(ev, syncPlayBtn); });
   playBtn.addEventListener('click', function (e) { e.stopPropagation(); mainVideo.muted = true; playVideo(); });
+  var lastResumeTs = 0;
+  function safeResumeMedia() {
+    if (!body.classList.contains('is-isi')) return;
+    var now = Date.now();
+    if (now - lastResumeTs < 600) return;
+    lastResumeTs = now;
+    if (mainVideo && mainVideo.paused && mainVideo.parentNode && mainVideo.parentNode.getBoundingClientRect().width) {
+      playVideo();
+    }
+    if (video2 && video2Visible && phase !== 'photos' && video2.paused) {
+      playVideo2();
+    }
+  }
   ['touchend', 'click'].forEach(function (ev) {
-    document.addEventListener(ev, function () {
-      if (!body.classList.contains('is-isi')) return;
-      if (mainVideo.paused) playVideo();
-      if (video2Visible && phase !== 'photos' && video2.paused) { var q = video2.play(); if (q && q.catch) q.catch(function () {}); }
-    }, { passive: true });
+    document.addEventListener(ev, safeResumeMedia, { passive: true });
   });
-  setInterval(function () { if (body.classList.contains('is-isi')) { syncPlayBtn(); syncPlayBtn2(); } }, 1500);
+  setInterval(function () { if (body.classList.contains('is-isi')) { syncPlayBtn(); syncPlayBtn2(); } }, 2500);
 
   /* ---- keyboard galeri ---- */
   strip.addEventListener('keydown', function (e) {
